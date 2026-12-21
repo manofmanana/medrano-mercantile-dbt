@@ -16,6 +16,7 @@ select
     source_type,
     consignor,
     is_consignment,
+    is_listed,
     platform,
     received_date,
     listed_date,

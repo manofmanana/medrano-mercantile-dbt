@@ -65,6 +65,11 @@ models:
         description: True when the item belongs to a consignor.
       - name: is_sold
         description: True when status is `Sold`.
+      - name: is_listed
+        description: >
+          True when status is `Listed` (up on a marketplace now). Unsold items
+          that are `Received` are on hand but not listed.
+        data_tests: [not_null]
 
   - name: stg_mercantile__labor_log
     description: >

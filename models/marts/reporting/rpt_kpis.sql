@@ -41,6 +41,8 @@ inventory_totals as (
     select
         count(*)                                                        as open_items,
         coalesce(sum(asking_price), 0)                                  as open_inventory_value,
+        count(*) filter (where is_listed)                               as listed_items,
+        coalesce(sum(asking_price) filter (where is_listed), 0)         as listed_value,
         coalesce(sum(potential_profit), 0)                              as open_potential_profit,
         count(*) filter (where is_stale)                                as stale_items,
         avg(days_in_inventory)                                          as avg_days_on_hand
@@ -66,6 +68,8 @@ select
 
     i.open_items,
     round(i.open_inventory_value, 2)                                    as open_inventory_value,
+    i.listed_items,
+    round(i.listed_value, 2)                                            as listed_value,
     round(i.open_potential_profit, 2)                                   as open_potential_profit,
     i.stale_items,
     round(i.avg_days_on_hand, 1)                                        as avg_days_on_hand,

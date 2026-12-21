@@ -16,6 +16,7 @@ select
     consignor,
     is_consignment,
     is_sold,
+    is_listed,
     platform,
     buyer,
     haul,

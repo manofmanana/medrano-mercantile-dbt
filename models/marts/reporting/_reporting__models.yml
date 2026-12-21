@@ -25,7 +25,13 @@ models:
       - name: open_items
         description: Items not yet sold.
       - name: open_inventory_value
-        description: Sum of asking prices for unsold items.
+        description: Sum of asking prices for unsold items (listed or not).
+      - name: listed_items
+        description: Items with status `Listed`, i.e. up on a marketplace right now.
+        data_tests: [not_null, non_negative]
+      - name: listed_value
+        description: Sum of asking prices for `Listed` items (active listing value).
+        data_tests: [not_null, non_negative]
       - name: stale_items
         description: Unsold items on hand longer than the stale threshold.
       - name: sell_through_rate
