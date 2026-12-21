@@ -27,10 +27,10 @@ estimated as (
 
     -- listing work: one block per item, on the day it was listed
     select
-        coalesce(listed_date, received_date)                     as work_date,
+        coalesce(listed_date, received_date)          as work_date,
         haul,
-        'Photos & listing'                                       as activity,
-        count(*) * {{ var('est_hours_per_listing') }}            as hours
+        'Photos & listing'                            as activity,
+        count(*) * {{ var('est_hours_per_listing') }} as hours
     from items
     where coalesce(listed_date, received_date) is not null
     group by 1, 2
@@ -64,24 +64,34 @@ estimated as (
 
 combined as (
 
-    select e.work_date, e.haul, e.activity, e.hours, 'estimated' as basis
-    from estimated e
-    cross join first_log f
+    select
+        e.work_date,
+        e.haul,
+        e.activity,
+        e.hours,
+        'estimated' as basis
+    from estimated as e
+    cross join first_log as f
     where f.first_log_date is null or e.work_date < f.first_log_date
 
     union all
 
-    select work_date, haul, activity, hours, 'logged'
+    select
+        work_date,
+        haul,
+        activity,
+        hours,
+        'logged'
     from logs
 
 )
 
 select
     work_date,
-    date_trunc('month', work_date)::date                         as work_month,
+    date_trunc('month', work_date)::date as work_month,
     haul,
     activity,
     basis,
-    round(sum(hours), 2)                                         as hours
+    round(sum(hours), 2)                 as hours
 from combined
 group by 1, 2, 3, 4, 5

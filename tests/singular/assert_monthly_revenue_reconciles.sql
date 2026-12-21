@@ -8,6 +8,8 @@ facts as (
     select coalesce(sum(sale_price), 0) as revenue from {{ ref('fct_sales') }}
 )
 
-select monthly.revenue as monthly_revenue, facts.revenue as fact_revenue
+select
+    monthly.revenue as monthly_revenue,
+    facts.revenue   as fact_revenue
 from monthly cross join facts
 where abs(monthly.revenue - facts.revenue) > 0.01

@@ -1,0 +1,29 @@
+[sqlfluff]
+dialect = postgres
+templater = jinja
+max_line_length = 140
+# Structural rules left off on purpose: fixing them means renaming columns
+# (RF04, AL03, AL08) or rewriting joins and CTEs (ST05, ST06, ST07, ST09, AM06),
+# which would change model contracts that Metabase depends on.
+exclude_rules = RF04, AL03, AL08, ST05, ST06, ST07, ST09, AM06
+large_file_skip_byte_limit = 0
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+load_macros_from_path = macros
+
+[sqlfluff:indentation]
+tab_space_size = 4
+indented_joins = False
+
+[sqlfluff:layout:type:alias_expression]
+spacing_before = align
+align_within = select_clause
+align_scope = bracketed
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower

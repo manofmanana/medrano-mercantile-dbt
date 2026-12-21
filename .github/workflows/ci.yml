@@ -32,6 +32,11 @@ jobs:
           DBT_ALLOW_EXPERIMENTAL_ADAPTERS: "true"
         run: dbt parse --use-v2-parser
 
+      - name: SQLFluff lint
+        run: |
+          pip install "sqlfluff==4.6.1"
+          sqlfluff lint models snapshots tests macros
+
       - name: Check every model is documented
         run: |
           python - <<'PY'

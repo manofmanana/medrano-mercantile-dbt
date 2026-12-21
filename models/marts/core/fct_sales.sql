@@ -11,7 +11,7 @@ select
     sku,
     item_name,
     sold_date,
-    date_trunc('month', sold_date)::date                      as sold_month,
+    date_trunc('month', sold_date)::date                          as sold_month,
     received_date,
     listed_date,
 
@@ -27,11 +27,11 @@ select
     fees_costs,
     consignor_payout,
     net_profit,
-    sale_price - consignor_payout                             as house_revenue,
-    {{ safe_ratio('net_profit', 'sale_price') }}              as profit_margin,
-    asking_price - sale_price                                 as discount_amount,
+    sale_price - consignor_payout                                 as house_revenue,
+    {{ safe_ratio('net_profit', 'sale_price') }}                  as profit_margin,
+    asking_price - sale_price                                     as discount_amount,
     {{ safe_ratio('asking_price - sale_price', 'asking_price') }} as discount_pct,
 
-    days_in_inventory                                         as days_to_sell_from_received,
-    days_listed                                               as days_to_sell_from_listed
+    days_in_inventory                                             as days_to_sell_from_received,
+    days_listed                                                   as days_to_sell_from_listed
 from items

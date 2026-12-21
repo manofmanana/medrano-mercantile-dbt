@@ -28,18 +28,20 @@ select
         when days_in_inventory <= 60 then '31–60 days'
         when days_in_inventory <= 90 then '61–90 days'
         else '90+ days'
-    end                                                       as aging_bucket,
+    end                                                   as aging_bucket,
     case
         when days_in_inventory <= 30 then 1
         when days_in_inventory <= 60 then 2
         when days_in_inventory <= 90 then 3
         else 4
-    end                                                       as aging_bucket_order,
-    days_in_inventory > {{ var('stale_inventory_days') }}     as is_stale,
+    end                                                   as aging_bucket_order,
+    days_in_inventory > {{ var('stale_inventory_days') }} as is_stale,
 
     acquisition_cost,
     asking_price,
-    round(coalesce(asking_price, 0)
-          - coalesce(asking_price * consignor_split, 0)
-          - acquisition_cost, 2)                              as potential_profit
+    round(
+        coalesce(asking_price, 0)
+        - coalesce(asking_price * consignor_split, 0)
+        - acquisition_cost, 2
+    )                                                     as potential_profit
 from items
