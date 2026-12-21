@@ -24,6 +24,14 @@ jobs:
       - name: dbt parse
         run: dbt parse --warn-error
 
+      # dbt v2 has no stable Postgres adapter yet. Parsing with the v2 parser
+      # (experimental adapter allowed) catches anything v2 would reject, so the
+      # project stays ready to move when Postgres support lands.
+      - name: dbt v2 parser compatibility
+        env:
+          DBT_ALLOW_EXPERIMENTAL_ADAPTERS: "true"
+        run: dbt parse --use-v2-parser
+
       - name: Check every model is documented
         run: |
           python - <<'PY'
