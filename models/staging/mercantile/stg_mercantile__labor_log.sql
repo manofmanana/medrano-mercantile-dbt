@@ -9,9 +9,9 @@ with source as (
 select
     entry_id,
     work_date,
-    hours::numeric(5, 2)                                        as hours,
-    nullif(btrim(haul), '')                                     as haul,
-    coalesce(nullif(btrim(activity), ''), 'General')            as activity,
-    nullif(btrim(notes), '')                                    as notes,
+    hours::numeric(5, 2)                             as hours,
+    nullif(btrim(haul), '')                          as haul,
+    coalesce(nullif(btrim(activity), ''), 'General') as activity,
+    nullif(btrim(notes), '')                         as notes,
     created_at
 from source

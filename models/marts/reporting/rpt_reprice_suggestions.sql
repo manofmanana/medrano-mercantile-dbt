@@ -33,8 +33,8 @@ price_changes as (
 
     select
         sku,
-        max(dbt_valid_from)::date                                as last_price_change_date,
-        count(*)                                                 as price_changes
+        max(dbt_valid_from)::date as last_price_change_date,
+        count(*)                  as price_changes
     from history
     where version > 1 and asking_price is distinct from previous_price
     group by sku
@@ -51,11 +51,11 @@ priced as (
         i.listed_date,
         i.days_in_inventory,
         i.asking_price,
-        coalesce(c.price_changes, 0)                             as price_changes,
+        coalesce(c.price_changes, 0)                                                 as price_changes,
         greatest(coalesce(i.listed_date, i.received_date), c.last_price_change_date) as price_since,
-        floor(i.asking_price * (1 - {{ var('reprice_drop_pct') }}) / 5) * 5 as dropped_price
-    from inventory i
-    left join price_changes c using (sku)
+        floor(i.asking_price * (1 - {{ var('reprice_drop_pct') }}) / 5) * 5          as dropped_price
+    from inventory as i
+    left join price_changes as c using (sku)
 
 ),
 
@@ -63,14 +63,15 @@ ruled as (
 
     select
         *,
-        current_date - price_since                               as days_at_price,
+        current_date - price_since as days_at_price,
         case
             when days_in_inventory >= {{ var('clear_out_after_days') }} then 'Clear out'
             when asking_price < {{ var('bundle_below_price') }} then 'Bundle'
-            when current_date - price_since >= {{ var('reprice_after_days_at_price') }}
-                 and dropped_price > 0 and dropped_price < asking_price then 'Drop price'
+            when
+                current_date - price_since >= {{ var('reprice_after_days_at_price') }}
+                and dropped_price > 0 and dropped_price < asking_price then 'Drop price'
             else 'Hold'
-        end                                                      as action
+        end                        as action
     from priced
 
 )
@@ -92,12 +93,12 @@ select
         when 'Drop price' then 2
         when 'Bundle' then 3
         else 4
-    end                                                          as action_order,
-    case when action = 'Drop price' then dropped_price end       as suggested_price,
+    end                                                    as action_order,
+    case when action = 'Drop price' then dropped_price end as suggested_price,
     case action
         when 'Clear out' then 'On hand ' || days_in_inventory || ' days: offer it to the wholesale buyer, bundle it, or donate it'
         when 'Bundle' then 'Under $' || {{ var('bundle_below_price') }} || ': sell it in a bundle or lot'
         when 'Drop price' then 'No sale in ' || days_at_price || ' days at $' || asking_price::int || ': drop to $' || dropped_price::int
         else 'Price set ' || coalesce(days_at_price::text, '?') || ' days ago'
-    end                                                          as reason
+    end                                                    as reason
 from ruled

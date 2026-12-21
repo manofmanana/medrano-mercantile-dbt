@@ -19,13 +19,13 @@ spine as (
 
 select
     date_day,
-    date_trunc('week', date_day)::date                   as week_start,
-    date_trunc('month', date_day)::date                  as month_start,
-    date_trunc('quarter', date_day)::date                as quarter_start,
-    extract(year from date_day)::int                     as year,
-    extract(month from date_day)::int                    as month,
-    to_char(date_day, 'Mon YYYY')                        as month_label,
-    extract(isodow from date_day)::int                   as day_of_week,
-    to_char(date_day, 'Dy')                              as day_name,
-    extract(isodow from date_day) in (6, 7)              as is_weekend
+    date_trunc('week', date_day)::date      as week_start,
+    date_trunc('month', date_day)::date     as month_start,
+    date_trunc('quarter', date_day)::date   as quarter_start,
+    extract(year from date_day)::int        as year,
+    extract(month from date_day)::int       as month,
+    to_char(date_day, 'Mon YYYY')           as month_label,
+    extract(isodow from date_day)::int      as day_of_week,
+    to_char(date_day, 'Dy')                 as day_name,
+    extract(isodow from date_day) in (6, 7) as is_weekend
 from spine
