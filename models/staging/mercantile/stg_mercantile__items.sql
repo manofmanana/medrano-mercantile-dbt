@@ -48,5 +48,6 @@ renamed as (
 select
     *,
     source_type = 'Consignment'                                 as is_consignment,
-    status = 'Sold'                                             as is_sold
+    status = 'Sold'                                             as is_sold,
+    status = 'Listed'                                           as is_listed
 from renamed
